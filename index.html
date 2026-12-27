@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noimageindex">
+<title>Portfolio | Model Book</title>
+
+<style>
+:root {
+    --yellow: #FFBC0D;
+    --blue: #002FA7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    margin: 0;
+    background: var(--yellow);
+    color: var(--blue);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#opening {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+nav {
+    position: fixed;
+    top: 24px;
+    left: 4%;
+    width: 92%;
+    padding: 22px 15px;
+    background: var(--blue);
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 12px;
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 1s, transform 1s;
+    box-shadow: 0 5px 15px #002FA720;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--yellow);
+    transition: width .3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.hero {
+    position: relative;
+    min-height: 100svh;
+    padding: 115px 5% 50px;
+    text-align: center;
+}
+
+.heading {
+    position: absolute;
+    top: 50svh;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+    transition: top 1.5s ease,
+                transform 1.5s ease;
+}
+
+h1 {
+    font-size: clamp(65px, 13vw, 180px);
+    font-weight: 900;
+    letter-spacing: -.06em;
+    margin: 0;
+    line-height: 1;
+    transition: font-size 1.5s ease;
+}
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 7px;
+    margin-top: 16px;
+}
+
+.triptych {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1100px;
+    margin: 150px auto 0;
+    padding-bottom: 30px;
+}
+
+.photo {
+    position: relative;
+    width: 29%;
+    aspect-ratio: 2 / 3;
+    background: #d6b49b;
+    box-shadow: 12px 18px 30px #59380045;
+    opacity: 0;
+    transition: opacity 1.3s ease,
+                transform 1.5s ease;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.photo.left {
+    transform: translateX(75%);
+}
+
+.photo.center {
+    width: 42%;
+    z-index: 2;
+    transform: translateY(35px);
+    box-shadow: 15px 24px 40px #59380055;
+}
+
+.photo.right {
+    transform: translateX(-75%);
+}
+
+.identity {
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.identity h2 {
+    letter-spacing: 3px;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.identity p {
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+body.reveal .heading {
+    top: 120px;
+    transform: translateY(0);
+}
+
+body.reveal h1 {
+    font-size: clamp(45px, 7vw, 90px);
+}
+
+body.reveal nav {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body.reveal .photo.center {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body.spread .photo.left {
+    opacity: 1;
+    transform: translateX(4%);
+}
+
+body.spread .photo.right {
+    opacity: 1;
+    transform: translateX(-4%);
+}
+
+body.spread .identity {
+    opacity: 1;
+}
+
+.content {
+    min-height: 45vh;
+    padding: 80px 8%;
+    background: #FFF1D6;
+}
+
+.content:nth-of-type(even) {
+    background: var(--yellow);
+}
+
+.content h2 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin-top: 0;
+}
+
+footer {
+    background: var(--blue);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    nav {
+        top: 12px;
+        padding: 16px 8px;
+        gap: 6px;
+        border-radius: 12px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    body.reveal .heading {
+        top: 100px;
+    }
+
+    .triptych {
+        margin-top: 110px;
+    }
+
+    .hero {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="opening" aria-hidden="true"></canvas>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#digitals">Digitals</a>
+    <a href="#measurements">Measurements</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+
+    <div class="heading">
+        <h1>Portfolio</h1>
+        <div class="subtitle">MODEL BOOK</div>
+    </div>
+
+    <div class="triptych">
+
+        <div class="photo left">
+            <img src="DSC02481.webp"
+                 alt="Full-length model photograph"
+                 draggable="false">
+        </div>
+
+        <div class="photo center">
+            <img src="DSC02529.webp"
+                 alt="Main model portrait"
+                 draggable="false">
+        </div>
+
+        <div class="photo right">
+            <img src="DSC02532.webp"
+                 alt="Model portrait"
+                 draggable="false">
+        </div>
+
+    </div>
+
+    <div class="identity">
+        <h2>Prénom NOM</h2>
+        <p>MODEL</p>
+    </div>
+
+</header>
+
+<section class="content" id="about">
+    <h2>About</h2>
+</section>
+
+<section class="content" id="portfolio">
+    <h2>Portfolio</h2>
+</section>
+
+<section class="content" id="digitals">
+    <h2>Digitals</h2>
+</section>
+
+<section class="content" id="measurements">
+    <h2>Measurements</h2>
+</section>
+
+<section class="content" id="contact">
+    <h2>Contact</h2>
+</section>
+
+<footer>
+    <p>© 2026 — Prénom NOM</p>
+    <p>Photographies protégées.
+    Toute reproduction, diffusion ou utilisation
+    sans autorisation préalable est interdite.</p>
+</footer>
+
+<script>
+const canvas = document.getElementById("opening");
+const ctx = canvas.getContext("2d");
+
+function openingAnimation() {
+
+    const cols = 96;
+    const rows = 60;
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const cw = w / cols;
+    const ch = h / rows;
+
+    const cells = [];
+
+    for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+
+            const nx = (x + .5 - cols / 2) / (cols / 2);
+            const ny = (y + .5 - rows / 2) / (rows / 2);
+
+            cells.push({
+                x: x,
+                y: y,
+                delay:
+                    Math.abs((nx + ny) / 2) * 1700 +
+                    Math.abs((nx - ny) / 2) * 3900 +
+                    Math.random() * 160
+            });
+        }
+    }
+
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, w, h);
+
+    const start = performance.now();
+
+    function animate(now) {
+
+        const t = (now - start) * 1.23 - 450;
+
+        ctx.clearRect(0, 0, w, h);
+
+        for (const cell of cells) {
+
+            let p = Math.max(0,
+                Math.min(1, (t - cell.delay) / 1100));
+
+            if (p >= 1) continue;
+
+            p = p * p * (3 - 2 * p);
+
+            ctx.fillStyle = `rgba(0,0,0,${1-p})`;
+
+            ctx.fillRect(
+                cell.x * cw,
+                cell.y * ch,
+                cw + .5,
+                ch + .5
+            );
+        }
+
+        if (t < 5300) {
+            requestAnimationFrame(animate);
+        } else {
+            canvas.remove();
+
+            setTimeout(() => {
+                document.body.classList.add("reveal");
+            }, 500);
+
+            setTimeout(() => {
+                document.body.classList.add("spread");
+            }, 1400);
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+if (window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches) {
+    canvas.remove();
+    document.body.classList.add("reveal", "spread");
+} else {
+    openingAnimation();
+}
+
+document.addEventListener("contextmenu", function(e) {
+    if (e.target.closest(".photo")) {
+        e.preventDefault();
+    }
+});
+
+document.addEventListener("dragstart", function(e) {
+    if (e.target.tagName === "IMG") {
+        e.preventDefault();
+    }
+});
+</script>
+
+</body>
+</html>
