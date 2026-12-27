@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noimageindex">
+<meta name="google" content="notranslate">
+
 <title>Portfolio | Model Book</title>
-    
+
 <style>
 
 :root {
@@ -29,6 +32,8 @@ body {
     overflow-x: hidden;
 }
 
+/* ANIMATION D'OUVERTURE */
+
 #opening {
     position: fixed;
     inset: 0;
@@ -39,16 +44,19 @@ body {
     pointer-events: none;
 }
 
+/* BARRE DE NAVIGATION */
+
 nav {
     position: fixed;
-    top: 24px;
+    top: clamp(12px, 2.5vh, 30px);
     left: 4%;
     width: 92%;
-    padding: 22px 15px;
+    padding: clamp(16px, 2vh, 26px) 15px;
     background: var(--blue);
     border-radius: 18px;
     display: flex;
     justify-content: space-evenly;
+    align-items: center;
     gap: 12px;
     z-index: 100;
     opacity: 0;
@@ -60,9 +68,10 @@ nav {
 nav a {
     color: white;
     text-decoration: none;
-    font-size: 15px;
+    font-size: clamp(12px, 1vw, 22px);
     font-weight: 400;
     position: relative;
+    white-space: nowrap;
 }
 
 nav a::after {
@@ -79,6 +88,8 @@ nav a::after {
 nav a:hover::after {
     width: 100%;
 }
+
+/* PAGE D'ACCUEIL */
 
 .hero {
     position: relative;
@@ -98,7 +109,7 @@ nav a:hover::after {
 }
 
 h1 {
-    font-size: clamp(65px, 13vw, 180px);
+    font-size: clamp(65px, 13vw, 220px);
     font-weight: 900;
     letter-spacing: -.06em;
     margin: 0;
@@ -107,18 +118,21 @@ h1 {
 }
 
 .subtitle {
-    font-size: 13px;
+    font-size: clamp(10px, 1vw, 18px);
     font-weight: 300;
     letter-spacing: 7px;
     margin-top: 16px;
 }
 
+/* TRIPTYQUE PHOTOGRAPHIQUE */
+
 .triptych {
     display: flex;
     align-items: center;
     justify-content: center;
-    max-width: 1100px;
-    margin: 150px auto 0;
+    width: 100%;
+    max-width: 1800px;
+    margin: clamp(150px, 12vw, 280px) auto 0;
     padding-bottom: 30px;
 }
 
@@ -156,6 +170,8 @@ h1 {
     transform: translateX(-75%);
 }
 
+/* IDENTITE DU MANNEQUIN */
+
 .identity {
     opacity: 0;
     transition: opacity 1s;
@@ -163,22 +179,24 @@ h1 {
 
 .identity h2 {
     letter-spacing: 3px;
-    font-size: 24px;
+    font-size: clamp(19px, 2vw, 36px);
     margin-bottom: 8px;
 }
 
 .identity p {
-    font-size: 12px;
+    font-size: clamp(10px, 1vw, 15px);
     letter-spacing: 5px;
 }
 
+/* APPARITION DES ELEMENTS */
+
 body.reveal .heading {
-    top: 120px;
+    top: clamp(110px, 12vh, 180px);
     transform: translateY(0);
 }
 
 body.reveal h1 {
-    font-size: clamp(45px, 7vw, 90px);
+    font-size: clamp(45px, 7vw, 150px);
 }
 
 body.reveal nav {
@@ -205,6 +223,8 @@ body.spread .identity {
     opacity: 1;
 }
 
+/* PIED DE PAGE */
+
 footer {
     background: var(--blue);
     color: white;
@@ -214,148 +234,250 @@ footer {
     line-height: 1.8;
 }
 
-@media (max-width: 600px) {
+/* GRANDS ECRANS */
+
+@media (min-width: 1600px) {
+
+    .hero {
+        padding-top: 140px;
+    }
+
+    .triptych {
+        width: 92%;
+        max-width: 1800px;
+        margin-top: 220px;
+    }
+
+    body.reveal .heading {
+        top: 140px;
+    }
+
+}
+
+/* TRES GRANDS ECRANS */
+
+@media (min-width: 2200px) {
+
+    .hero {
+        padding-top: 170px;
+    }
+
+    .triptych {
+        width: 90%;
+        max-width: 2100px;
+        margin-top: 250px;
+    }
+
+    body.reveal .heading {
+        top: 170px;
+    }
+
+}
+
+/* ORDINATEURS PORTABLES */
+
+@media (min-width: 1025px) and (max-width: 1599px) {
+
+    .triptych {
+        max-width: 1100px;
+        margin-top: 150px;
+    }
+
+    body.reveal .heading {
+        top: 120px;
+    }
+
+    body.reveal h1 {
+        font-size: clamp(45px, 7vw, 90px);
+    }
+
+}
+
+/* TABLETTES */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .hero {
+        padding-top: 110px;
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .triptych {
+        width: 100%;
+        margin-top: 145px;
+    }
+
+    body.reveal .heading {
+        top: 110px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+}
+
+/* TELEPHONES */
+
+@media (max-width: 768px) {
 
     nav {
         top: 12px;
+        left: 3%;
+        width: 94%;
         padding: 16px 8px;
-        gap: 6px;
+        gap: 8px;
         border-radius: 12px;
+        justify-content: space-between;
+        overflow-x: auto;
+    }
+
+    nav a {
+        font-size: clamp(10px, 2.2vw, 13px);
+    }
+
+    .hero {
+        padding-top: 110px;
+        padding-left: 3%;
+        padding-right: 3%;
+        padding-bottom: 35px;
+    }
+
+    body.reveal .heading {
+        top: 100px;
+    }
+
+    body.reveal h1 {
+        font-size: clamp(48px, 11vw, 80px);
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 5px;
+        margin-top: 12px;
+    }
+
+    .triptych {
+        width: 100%;
+        margin-top: 120px;
+        padding-bottom: 25px;
+    }
+
+    .photo {
+        box-shadow: 5px 8px 15px #59380045;
+    }
+
+    .photo.center {
+        box-shadow: 7px 12px 20px #59380055;
+    }
+
+    .identity h2 {
+        font-size: 19px;
+    }
+
+    .identity p {
+        font-size: 10px;
+    }
+
+}
+
+/* PETITS TELEPHONES */
+
+@media (max-width: 380px) {
+
+    nav {
+        gap: 10px;
     }
 
     nav a {
         font-size: 10px;
     }
 
-    body.reveal .heading {
-        top: 100px;
+    .subtitle {
+        letter-spacing: 4px;
     }
 
     .triptych {
         margin-top: 110px;
     }
 
-    .hero {
-        padding-left: 3%;
-        padding-right: 3%;
-    }
-
-    .subtitle {
-        font-size: 10px;
-        letter-spacing: 5px;
-    }
-
 }
 
-    /* ADAPTATION A TOUS LES ECRANS */
-
-.triptych {
-    width: 90%;
-    max-width: 1800px;
-    margin-top: clamp(130px, 12vh, 220px);
-}
-
-body.reveal h1 {
-    font-size: clamp(45px, 7vw, 150px);
-}
-
-nav a {
-    font-size: clamp(12px, 1vw, 22px);
-}
-
-body.reveal .heading {
-    top: clamp(100px, 13vh, 180px);
-}
-
-.hero {
-    padding-top: clamp(115px, 17vh, 240px);
-}
-
-@media (min-width: 1800px) {
-    .triptych {
-        width: 82%;
-    }
-}
-
-@media (max-width: 768px) {
-    .hero {
-        padding-top: 110px;
-    }
-
-    .triptych {
-        width: 100%;
-        margin-top: 120px;
-    }
-
-    body.reveal .heading {
-        top: 100px;
-    }
-
-    nav a {
-        font-size: clamp(9px, 2.2vw, 13px);
-    }
-
-    .identity h2 {
-        font-size: 19px;
-    }
-}
-    
 </style>
+
 </head>
 
-<body>
+<body class="notranslate">
 
 <canvas id="opening" aria-hidden="true"></canvas>
 
 <nav>
+
     <a href="#about">About</a>
     <a href="#portfolio">Portfolio</a>
     <a href="#digitals">Digitals</a>
     <a href="#measurements">Measurements</a>
     <a href="#contact">Contact</a>
+
 </nav>
 
 <header class="hero" id="portfolio">
 
     <div class="heading">
+
         <h1>Portfolio</h1>
         <div class="subtitle">MODEL BOOK</div>
+
     </div>
 
     <div class="triptych">
 
         <div class="photo left">
+
             <img src="./DSC02481.JPG"
                  alt="Full-length model photograph"
                  draggable="false">
+
         </div>
 
         <div class="photo center">
+
             <img src="./DSC02529.JPG"
                  alt="Main model portrait"
                  draggable="false">
+
         </div>
 
         <div class="photo right">
+
             <img src="./DSC02532.JPG"
                  alt="Model portrait"
                  draggable="false">
+
         </div>
 
     </div>
 
     <div class="identity">
+
         <h2>Prénom NOM</h2>
         <p>MODEL</p>
+
     </div>
 
 </header>
 
 <footer>
+
     <p>© 2026 — Prénom NOM</p>
-    <p>Photographies protégées.
-    Toute reproduction, diffusion ou utilisation
-    sans autorisation préalable est interdite.</p>
+
+    <p>
+        Photographies protégées.
+        Toute reproduction, diffusion ou utilisation
+        sans autorisation préalable est interdite.
+    </p>
+
 </footer>
 
 <script>
@@ -462,11 +584,15 @@ function openingAnimation() {
             canvas.remove();
 
             setTimeout(() => {
+
                 document.body.classList.add("reveal");
+
             }, 500);
 
             setTimeout(() => {
+
                 document.body.classList.add("spread");
+
             }, 1400);
 
         }
@@ -482,6 +608,7 @@ if (window.matchMedia(
 ).matches) {
 
     canvas.remove();
+
     document.body.classList.add("reveal", "spread");
 
 } else {
@@ -489,6 +616,8 @@ if (window.matchMedia(
     openingAnimation();
 
 }
+
+/* PROTECTION ELEMENTAIRE DES PHOTOGRAPHIES */
 
 document.addEventListener("contextmenu", function(e) {
 
@@ -505,6 +634,8 @@ document.addEventListener("dragstart", function(e) {
     }
 
 });
+
+/* NAVIGATION PROVISOIRE */
 
 document.querySelectorAll("nav a").forEach(link => {
 
