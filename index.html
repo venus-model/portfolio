@@ -6,6 +6,59 @@
 <meta name="robots" content="noimageindex">
 <title>Portfolio | Model Book</title>
 
+/* ADAPTATION A TOUS LES ECRANS */
+
+.triptych {
+    width: 90%;
+    max-width: 1800px;
+    margin-top: clamp(130px, 12vh, 220px);
+}
+
+body.reveal h1 {
+    font-size: clamp(45px, 7vw, 150px);
+}
+
+nav a {
+    font-size: clamp(12px, 1vw, 22px);
+}
+
+body.reveal .heading {
+    top: clamp(100px, 13vh, 180px);
+}
+
+.hero {
+    padding-top: clamp(115px, 17vh, 240px);
+}
+
+@media (min-width: 1800px) {
+    .triptych {
+        width: 82%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding-top: 110px;
+    }
+
+    .triptych {
+        width: 100%;
+        margin-top: 120px;
+    }
+
+    body.reveal .heading {
+        top: 100px;
+    }
+
+    nav a {
+        font-size: clamp(9px, 2.2vw, 13px);
+    }
+
+    .identity h2 {
+        font-size: 19px;
+    }
+}
+    
 <style>
 
 :root {
