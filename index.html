@@ -7,6 +7,7 @@
 <title>Portfolio | Model Book</title>
 
 <style>
+
 :root {
     --yellow: #FFBC0D;
     --blue: #002FA7;
@@ -18,7 +19,6 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 110px;
 }
 
 body {
@@ -26,6 +26,7 @@ body {
     background: var(--yellow);
     color: var(--blue);
     font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
 }
 
 #opening {
@@ -33,6 +34,7 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
+    background: #000;
     z-index: 9999;
     pointer-events: none;
 }
@@ -59,6 +61,7 @@ nav a {
     color: white;
     text-decoration: none;
     font-size: 15px;
+    font-weight: 400;
     position: relative;
 }
 
@@ -105,6 +108,7 @@ h1 {
 
 .subtitle {
     font-size: 13px;
+    font-weight: 300;
     letter-spacing: 7px;
     margin-top: 16px;
 }
@@ -122,7 +126,6 @@ h1 {
     position: relative;
     width: 29%;
     aspect-ratio: 2 / 3;
-    background: #d6b49b;
     box-shadow: 12px 18px 30px #59380045;
     opacity: 0;
     transition: opacity 1.3s ease,
@@ -130,6 +133,7 @@ h1 {
 }
 
 .photo img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -201,31 +205,17 @@ body.spread .identity {
     opacity: 1;
 }
 
-.content {
-    min-height: 45vh;
-    padding: 80px 8%;
-    background: #FFF1D6;
-}
-
-.content:nth-of-type(even) {
-    background: var(--yellow);
-}
-
-.content h2 {
-    font-size: clamp(35px, 6vw, 65px);
-    margin-top: 0;
-}
-
 footer {
     background: var(--blue);
     color: white;
-    padding: 35px 20px;
+    padding: 25px 20px;
     text-align: center;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.8;
 }
 
 @media (max-width: 600px) {
+
     nav {
         top: 12px;
         padding: 16px 8px;
@@ -254,7 +244,9 @@ footer {
         font-size: 10px;
         letter-spacing: 5px;
     }
+
 }
+
 </style>
 </head>
 
@@ -270,7 +262,7 @@ footer {
     <a href="#contact">Contact</a>
 </nav>
 
-<header class="hero">
+<header class="hero" id="portfolio">
 
     <div class="heading">
         <h1>Portfolio</h1>
@@ -280,19 +272,19 @@ footer {
     <div class="triptych">
 
         <div class="photo left">
-            <img src="DSC02481.jpg"
+            <img src="./DSC02481.JPG"
                  alt="Full-length model photograph"
                  draggable="false">
         </div>
 
         <div class="photo center">
-            <img src="DSC02529.jpg"
+            <img src="./DSC02529.JPG"
                  alt="Main model portrait"
                  draggable="false">
         </div>
 
         <div class="photo right">
-            <img src="DSC02532.jpg"
+            <img src="./DSC02532.JPG"
                  alt="Model portrait"
                  draggable="false">
         </div>
@@ -306,26 +298,6 @@ footer {
 
 </header>
 
-<section class="content" id="about">
-    <h2>About</h2>
-</section>
-
-<section class="content" id="portfolio">
-    <h2>Portfolio</h2>
-</section>
-
-<section class="content" id="digitals">
-    <h2>Digitals</h2>
-</section>
-
-<section class="content" id="measurements">
-    <h2>Measurements</h2>
-</section>
-
-<section class="content" id="contact">
-    <h2>Contact</h2>
-</section>
-
 <footer>
     <p>© 2026 — Prénom NOM</p>
     <p>Photographies protégées.
@@ -334,6 +306,7 @@ footer {
 </footer>
 
 <script>
+
 const canvas = document.getElementById("opening");
 const ctx = canvas.getContext("2d");
 
@@ -342,35 +315,51 @@ function openingAnimation() {
     const cols = 96;
     const rows = 60;
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
 
     const w = canvas.width;
     const h = canvas.height;
-    const cw = w / cols;
-    const ch = h / rows;
 
     const cells = [];
 
     for (let y = 0; y < rows; y++) {
+
         for (let x = 0; x < cols; x++) {
 
             const nx = (x + .5 - cols / 2) / (cols / 2);
             const ny = (y + .5 - rows / 2) / (rows / 2);
 
+            const x1 = Math.round(x * w / cols);
+            const y1 = Math.round(y * h / rows);
+
+            const x2 = Math.round((x + 1) * w / cols);
+            const y2 = Math.round((y + 1) * h / rows);
+
             cells.push({
-                x: x,
-                y: y,
+
+                x: x1,
+                y: y1,
+                width: x2 - x1,
+                height: y2 - y1,
+
                 delay:
                     Math.abs((nx + ny) / 2) * 1700 +
                     Math.abs((nx - ny) / 2) * 3900 +
                     Math.random() * 160
+
             });
+
         }
+
     }
 
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, w, h);
+
+    canvas.style.background = "transparent";
 
     const start = performance.now();
 
@@ -378,30 +367,45 @@ function openingAnimation() {
 
         const t = (now - start) * 1.23 - 450;
 
-        ctx.clearRect(0, 0, w, h);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.globalCompositeOperation = "destination-out";
 
         for (const cell of cells) {
 
-            let p = Math.max(0,
-                Math.min(1, (t - cell.delay) / 1100));
+            let p = Math.max(
+                0,
+                Math.min(1, (t - cell.delay) / 1100)
+            );
 
-            if (p >= 1) continue;
+            if (p === 0) continue;
 
             p = p * p * (3 - 2 * p);
 
-            ctx.fillStyle = `rgba(0,0,0,${1-p})`;
+            ctx.globalAlpha = p;
 
             ctx.fillRect(
-                cell.x * cw,
-                cell.y * ch,
-                cw + .5,
-                ch + .5
+                cell.x,
+                cell.y,
+                cell.width,
+                cell.height
             );
+
         }
 
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+
         if (t < 5300) {
+
             requestAnimationFrame(animate);
+
         } else {
+
             canvas.remove();
 
             setTimeout(() => {
@@ -411,32 +415,60 @@ function openingAnimation() {
             setTimeout(() => {
                 document.body.classList.add("spread");
             }, 1400);
+
         }
+
     }
 
     requestAnimationFrame(animate);
+
 }
 
 if (window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches) {
+
     canvas.remove();
     document.body.classList.add("reveal", "spread");
+
 } else {
+
     openingAnimation();
+
 }
 
 document.addEventListener("contextmenu", function(e) {
+
     if (e.target.closest(".photo")) {
         e.preventDefault();
     }
+
 });
 
 document.addEventListener("dragstart", function(e) {
+
     if (e.target.tagName === "IMG") {
         e.preventDefault();
     }
+
 });
+
+document.querySelectorAll("nav a").forEach(link => {
+
+    link.addEventListener("click", function(e) {
+
+        const target = document.querySelector(
+            this.getAttribute("href")
+        );
+
+        if (!target) {
+            e.preventDefault();
+        }
+
+    });
+
+});
+
 </script>
 
 </body>
