@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" translate="no">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noimageindex">
@@ -14,6 +13,10 @@
 :root {
     --yellow: #FFBC0D;
     --blue: #002FA7;
+    --vanilla: #FFF1D6;
+    --chocolate: #49271D;
+    --pink: #FF1493;
+    --orange: #F45D22;
 }
 
 * {
@@ -30,21 +33,20 @@ body {
     color: var(--blue);
     font-family: Arial, Helvetica, sans-serif;
     overflow-x: hidden;
+    transition: background .6s ease;
 }
-
-/* ANIMATION D'OUVERTURE */
 
 #opening {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    background: #000;
+    background: black;
     z-index: 9999;
     pointer-events: none;
 }
 
-/* BARRE DE NAVIGATION */
+/* NAVIGATION */
 
 nav {
     position: fixed;
@@ -61,7 +63,8 @@ nav {
     z-index: 100;
     opacity: 0;
     transform: translateY(-20px);
-    transition: opacity 1s, transform 1s;
+    transition: opacity 1s, transform 1s,
+                background .6s ease;
     box-shadow: 0 5px 15px #002FA720;
 }
 
@@ -72,6 +75,7 @@ nav a {
     font-weight: 400;
     position: relative;
     white-space: nowrap;
+    transition: color .6s ease;
 }
 
 nav a::after {
@@ -89,7 +93,7 @@ nav a:hover::after {
     width: 100%;
 }
 
-/* PAGE D'ACCUEIL */
+/* ACCUEIL */
 
 .hero {
     position: relative;
@@ -124,8 +128,6 @@ h1 {
     margin-top: 16px;
 }
 
-/* TRIPTYQUE PHOTOGRAPHIQUE */
-
 .triptych {
     display: flex;
     align-items: center;
@@ -139,7 +141,7 @@ h1 {
 .photo {
     position: relative;
     width: 29%;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 2/3;
     box-shadow: 12px 18px 30px #59380045;
     opacity: 0;
     transition: opacity 1.3s ease,
@@ -170,8 +172,6 @@ h1 {
     transform: translateX(-75%);
 }
 
-/* IDENTITE DU MANNEQUIN */
-
 .identity {
     opacity: 0;
     transition: opacity 1s;
@@ -187,8 +187,6 @@ h1 {
     font-size: clamp(10px, 1vw, 15px);
     letter-spacing: 5px;
 }
-
-/* APPARITION DES ELEMENTS */
 
 body.reveal .heading {
     top: clamp(110px, 12vh, 180px);
@@ -223,6 +221,120 @@ body.spread .identity {
     opacity: 1;
 }
 
+/* PAGE ABOUT */
+
+.about-page {
+    display: none;
+    min-height: 100svh;
+    padding: clamp(110px, 13vh, 160px) 2% 40px;
+    background: var(--blue);
+    color: white;
+}
+
+.about-layout {
+    display: flex;
+    align-items: center;
+    gap: 7%;
+    width: 100%;
+}
+
+.about-video {
+    width: 40%;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.about-video video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 80svh;
+    height: auto;
+    object-fit: contain;
+    background: black;
+    box-shadow: 12px 18px 35px #00000035;
+}
+
+.about-text {
+    flex: 1;
+    padding-right: 5%;
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.about-text h2 {
+    color: var(--yellow);
+    font-size: clamp(48px, 6vw, 130px);
+    font-weight: 900;
+    letter-spacing: -.05em;
+    line-height: 1;
+    margin: 0 0 30px;
+}
+
+.about-text h3 {
+    color: var(--yellow);
+    font-size: clamp(20px, 2.5vw, 45px);
+    font-weight: 400;
+    letter-spacing: 6px;
+    margin: 0 0 30px;
+}
+
+.about-text p {
+    font-size: clamp(15px, 1.25vw, 24px);
+    line-height: 1.9;
+    font-weight: 300;
+    margin: 0 0 24px;
+}
+
+body.about-active {
+    background: var(--blue);
+}
+
+body.about-active .hero {
+    display: none;
+}
+
+body.about-active .about-page {
+    display: block;
+}
+
+body.about-active nav {
+    background: var(--yellow);
+}
+
+body.about-active nav a {
+    color: var(--blue);
+}
+
+body.about-active nav a::after {
+    background: var(--blue);
+}
+
+body.about-active .about-text {
+    animation: biographyAppear 1.3s ease forwards;
+}
+
+body.about-active .about-video {
+    animation: videoAppear 1s ease forwards;
+}
+
+@keyframes biographyAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes videoAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 /* PIED DE PAGE */
 
 footer {
@@ -232,6 +344,11 @@ footer {
     text-align: center;
     font-size: 11px;
     line-height: 1.8;
+}
+
+body.about-active footer {
+    background: var(--yellow);
+    color: var(--blue);
 }
 
 /* GRANDS ECRANS */
@@ -251,10 +368,7 @@ footer {
     body.reveal .heading {
         top: 140px;
     }
-
 }
-
-/* TRES GRANDS ECRANS */
 
 @media (min-width: 2200px) {
 
@@ -271,10 +385,9 @@ footer {
     body.reveal .heading {
         top: 170px;
     }
-
 }
 
-/* ORDINATEURS PORTABLES */
+/* ORDINATEURS */
 
 @media (min-width: 1025px) and (max-width: 1599px) {
 
@@ -290,7 +403,6 @@ footer {
     body.reveal h1 {
         font-size: clamp(45px, 7vw, 90px);
     }
-
 }
 
 /* TABLETTES */
@@ -316,6 +428,13 @@ footer {
         font-size: 13px;
     }
 
+    .about-layout {
+        gap: 5%;
+    }
+
+    .about-text {
+        padding-right: 2%;
+    }
 }
 
 /* TELEPHONES */
@@ -380,9 +499,45 @@ footer {
         font-size: 10px;
     }
 
-}
+    .about-page {
+        padding: 90px 4% 40px;
+    }
 
-/* PETITS TELEPHONES */
+    .about-layout {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .about-video {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .about-video video {
+        max-width: 100%;
+        max-height: 72svh;
+    }
+
+    .about-text {
+        width: 100%;
+        padding: 0 3%;
+    }
+
+    .about-text h2 {
+        font-size: 55px;
+        margin-bottom: 20px;
+    }
+
+    .about-text h3 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .about-text p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+}
 
 @media (max-width: 380px) {
 
@@ -401,86 +556,126 @@ footer {
     .triptych {
         margin-top: 110px;
     }
+}
 
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
 
 </style>
-
 </head>
 
 <body class="notranslate">
 
 <canvas id="opening" aria-hidden="true"></canvas>
 
-<nav>
+<!-- NAVIGATION -->
 
+<nav>
     <a href="#about">About</a>
     <a href="#portfolio">Portfolio</a>
     <a href="#digitals">Digitals</a>
     <a href="#measurements">Measurements</a>
     <a href="#contact">Contact</a>
-
 </nav>
+
+<!-- PAGE D'ACCUEIL -->
 
 <header class="hero" id="portfolio">
 
     <div class="heading">
-
         <h1>Portfolio</h1>
         <div class="subtitle">MODEL BOOK</div>
-
     </div>
 
     <div class="triptych">
 
         <div class="photo left">
-
             <img src="./DSC02481.JPG"
                  alt="Full-length model photograph"
                  draggable="false">
-
         </div>
 
         <div class="photo center">
-
             <img src="./DSC02529.JPG"
                  alt="Main model portrait"
                  draggable="false">
-
         </div>
 
         <div class="photo right">
-
             <img src="./DSC02532.JPG"
                  alt="Model portrait"
                  draggable="false">
-
         </div>
 
     </div>
 
     <div class="identity">
-
-        <h2>Prénom NOM</h2>
+        <h2>VÉNUS</h2>
         <p>MODEL</p>
-
     </div>
 
 </header>
 
+<!-- PAGE ABOUT -->
+
+<section class="about-page" id="about">
+
+    <div class="about-layout">
+
+        <div class="about-video">
+
+            <video
+                id="venusVideo"
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                disablepictureinpicture
+                disableremoteplayback
+                aria-label="Vénus model presentation">
+
+                <source
+                    src="./BIOGRAPHIE%20V%C3%89NUS%20VID%C3%89O.mp4"
+                    type="video/mp4">
+
+            </video>
+
+        </div>
+
+        <div class="about-text">
+
+            <h2>About me</h2>
+
+            <h3>VÉNUS</h3>
+
+            <p>
+                Sa biographie sera prochainement disponible.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PIED DE PAGE -->
+
 <footer>
-
-    <p>© 2026 — Prénom NOM</p>
-
-    <p>
-        Photographies protégées.
-        Toute reproduction, diffusion ou utilisation
-        sans autorisation préalable est interdite.
-    </p>
-
+    © 2026 — VÉNUS
+    <br>
+    Photographies protégées. Toute reproduction,
+    diffusion ou utilisation sans autorisation
+    préalable est interdite.
 </footer>
 
 <script>
+
+/* ANIMATION D'OUVERTURE */
 
 const canvas = document.getElementById("opening");
 const ctx = canvas.getContext("2d");
@@ -489,7 +684,6 @@ function openingAnimation() {
 
     const cols = 96;
     const rows = 60;
-
     const dpr = window.devicePixelRatio || 1;
 
     canvas.width = Math.round(window.innerWidth * dpr);
@@ -497,7 +691,6 @@ function openingAnimation() {
 
     const w = canvas.width;
     const h = canvas.height;
-
     const cells = [];
 
     for (let y = 0; y < rows; y++) {
@@ -526,9 +719,7 @@ function openingAnimation() {
                     Math.random() * 160
 
             });
-
         }
-
     }
 
     ctx.fillStyle = "#000";
@@ -544,7 +735,6 @@ function openingAnimation() {
 
         ctx.globalCompositeOperation = "source-over";
         ctx.globalAlpha = 1;
-
         ctx.fillStyle = "#000";
         ctx.fillRect(0, 0, w, h);
 
@@ -569,7 +759,6 @@ function openingAnimation() {
                 cell.width,
                 cell.height
             );
-
         }
 
         ctx.globalAlpha = 1;
@@ -584,23 +773,16 @@ function openingAnimation() {
             canvas.remove();
 
             setTimeout(() => {
-
                 document.body.classList.add("reveal");
-
             }, 500);
 
             setTimeout(() => {
-
                 document.body.classList.add("spread");
-
             }, 1400);
-
         }
-
     }
 
     requestAnimationFrame(animate);
-
 }
 
 if (window.matchMedia(
@@ -614,43 +796,95 @@ if (window.matchMedia(
 } else {
 
     openingAnimation();
-
 }
 
-/* PROTECTION ELEMENTAIRE DES PHOTOGRAPHIES */
+/* NAVIGATION ENTRE LES PAGES */
 
-document.addEventListener("contextmenu", function(e) {
+const video = document.getElementById("venusVideo");
 
-    if (e.target.closest(".photo")) {
-        e.preventDefault();
+function showAbout() {
+
+    document.body.classList.add("about-active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+
+    video.muted = true;
+
+    video.play().catch(() => {
+        console.log("Lecture automatique bloquée.");
+    });
+}
+
+function showPortfolio() {
+
+    document.body.classList.remove("about-active");
+
+    video.pause();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+}
+
+function updatePage() {
+
+    if (window.location.hash === "#about") {
+
+        showAbout();
+
+    } else {
+
+        showPortfolio();
     }
-
-});
-
-document.addEventListener("dragstart", function(e) {
-
-    if (e.target.tagName === "IMG") {
-        e.preventDefault();
-    }
-
-});
-
-/* NAVIGATION PROVISOIRE */
+}
 
 document.querySelectorAll("nav a").forEach(link => {
 
     link.addEventListener("click", function(e) {
 
-        const target = document.querySelector(
-            this.getAttribute("href")
-        );
+        e.preventDefault();
 
-        if (!target) {
-            e.preventDefault();
+        const target = this.getAttribute("href");
+
+        if (target === "#about" ||
+            target === "#portfolio") {
+
+            if (window.location.hash !== target) {
+
+                history.pushState(null, "", target);
+            }
+
+            updatePage();
         }
-
     });
+});
 
+window.addEventListener("popstate", updatePage);
+window.addEventListener("hashchange", updatePage);
+
+updatePage();
+
+/* PROTECTION DES MEDIAS */
+
+document.addEventListener("contextmenu", e => {
+
+    if (e.target.closest(".photo, .about-video")) {
+
+        e.preventDefault();
+    }
+});
+
+document.addEventListener("dragstart", e => {
+
+    if (e.target.tagName === "IMG" ||
+        e.target.tagName === "VIDEO") {
+
+        e.preventDefault();
+    }
 });
 
 </script>
